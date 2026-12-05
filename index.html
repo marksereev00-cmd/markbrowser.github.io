@@ -1,45 +1,304 @@
 <!DOCTYPE html>
 <html lang="ru">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>MarkBrowser — простой поиск</title>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mark Browser — Новогодний</title>
     <style>
-      body {
-        margin: 0;
-        padding: 0;
-        height: 100vh;
-        /* Твой градиент как фон всей страницы */
-        background: linear-gradient(90deg, #FFB347 0%, #D84797 50%, #8E44AD 100%);
-        font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-      }
-      .container {
-        text-align: center;
-        background: rgba(255, 255, 255, 0.85);
-        padding: 2rem;
-        border-radius: 16px;
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-        max-width: 480px;
-        width: 90%;
-      }
-      h1 {
-        color: #2c3e50;
-        margin-bottom: 0.5rem;
-      }
-      p {
-        color: #555;
-        margin-bottom: 1.5rem;
-      }
-      input[type="text"] {
-        width: 100%;
-        padding: 12px 16px;
-        border: none;
-        border-radius: 8px;
-        font-size: 16px;
-        box-sizing: border-box;
-        outline: none;
-      }
-      button
+        :root {
+            /* Цвета из твоего градиента */
+            --bg-top: #ff3838;
+            --bg-mid: #5e5b4e;
+            --bg-bottom: #4caf50;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden; /* Чтобы не было скролла */
+            position: relative;
+        }
+
+        /* Фон: градиент + эффект снега поверх */
+        body {
+            background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bottom) 100%);
+        }
+
+        /* Эффект снега (текстура поверх фона) */
+        .snow-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.15'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Верхняя панель (как на 1 фото) */
+        header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            z-index: 10;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .nav-item {
+            padding: 8px 16px;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #333;
+            transition: 0.2s;
+        }
+
+        .nav-item:hover {
+            background: rgba(0, 0, 0, 0.15);
+            color: #ff3838;
+        }
+
+        .user-icon {
+            width: 32px;
+            height: 32px;
+            background: #ddd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #555;
+        }
+
+        /* Левая боковая панель (Счётчик/Меню) */
+        .sidebar-left {
+            position: absolute;
+            left: 0;
+            top: 50px;
+            width: 60px;
+            height: calc(100% - 50px);
+            background: rgba(255, 255, 255, 0.9);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 20px;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            z-index: 10;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            color: #555;
+            font-size: 12px;
+        }
+
+        /* Центральная часть */
+        .main-content {
+            position: absolute;
+            top: 50px;
+            left: 60px;
+            width: calc(100% - 60px);
+            height: calc(100% - 50px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+        }
+
+        /* Логотип и заголовок */
+        .logo-area {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo-img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+        }
+
+        h1 {
+            color: white;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+            margin: 0;
+            font-size: 32px;
+            letter-spacing: 2px;
+        }
+
+        p.subtitle {
+            color: rgba(255,255,255,0.8);
+            margin-top: 5px;
+            font-size: 14px;
+        }
+
+        /* Строка поиска */
+        .search-box {
+            display: flex;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 10px 20px;
+            border-radius: 50px;
+            width: 500px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        input[type="text"] {
+            flex-grow: 1;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            color: #333;
+        }
+
+        button.search-btn {
+            background: #ff3838;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        button.search-btn:hover {
+            transform: scale(1.05);
+            background: #cc0000;
+        }
+
+        /* Плитки сайтов */
+        .tiles-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tile {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #333;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .tile:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+
+        .tile img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+            margin-bottom: 5px;
+        }
+
+        .tile span {
+            font-size: 11px;
+            text-align: center;
+        }
+
+        /* Адаптив для мобильных */
+        @media (max-width: 768px) {
+            .sidebar-left { display: none; }
+            .search-box { width: 90%; }
+            .tiles-container { width: 90%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Эффект снега (текстура) -->
+    <div class="snow-overlay"></div>
+
+    <!-- Верхняя панель -->
+    <header>
+        <div style="display: flex; gap: 10px;">
+            <div class="nav-item">Maria AI</div>
+            <div class="nav-item">Главная страница</div>
+        </div>
+        <div class="user-icon">U</div>
+        <div class="nav-item">Загрузки</div>
+    </header>
+
+    <!-- Левая панель -->
+    <div class="sidebar-left">
+        <span>Скоро будет</span>
+    </div>
+
+    <!-- Основной контент -->
+    <div class="main-content">
+        <div class="logo-area">
+            <!-- Сюда можно вставить ссылку на твою картинку логотипа -->
+            <img src="https://via.placeholder.com/100/FF3838/FFFFFF?text=M+B" alt="Logo" class="logo-img">
+            <h1>Mark Браузер</h1>
+            <p class="subtitle">Поиск в сети</p>
+        </div>
+
+        <!-- Форма поиска -->
+        <form onsubmit="handleSearch(event)" class="search-box">
+            <input type="text" id="query" placeholder="Что ищем?">
+            <button type="submit" class="search-btn">Найти</button>
+        </form>
+
+        <!-- Плитки сайтов -->
+        <div class="tiles-container">
+            <a href="https://google.com" class="tile" target="_blank">
+                <img src="https://www.google.com/favicon.ico" alt="Google">
+                <span>Google</span>
+            </a>
+            <a href="https://yandex.ru" class="tile" target="_blank">
+                <img src="https://yandex.ru/favicon.ico" alt="Yandex">
+                <span>Yandex</span>
+            </a>
+            <a href="https://youtube.com" class="tile" target="_blank">
+                <img src="https://www.youtube.com/favicon.ico" alt="YouTube">
+                <span>YouTube</span>
+            </a>
+            <a href="https://vk.com" class="tile" target="_blank">
+                <img src="https://vk.com/favicon.ico" alt="VK">
+                <span>VK</span>
+            </a>
+            <a href="https://github.com" class="tile" target="_blank">
+                <img src="https://github.com/favicon.ico" alt="GitHub">
+                <span>GitHub</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function handleSearch(event) {
+            event.preventDefault();
+            const query = document.getElementById('query').value;
+            if (query) {
+                window.open('https://www.google.com/search?q=' + encodeURIComponent(query), '_blank');
+            }
+        }
+    </script>
+</body>
+</html>
+
