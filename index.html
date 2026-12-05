@@ -3,122 +3,92 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>MarkBrowser — новогодний поиск</title>
+    <title>MarkBrowser — Новогодний поиск</title>
     <style>
         body {
             margin: 0;
             padding: 0;
             height: 100vh;
-            /* Новогодний градиент: от красного к зелёному */
-            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 50%, #26c6da 100%);
+            background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 50%, #fcb045 100%);
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             display: flex;
             justify-content: center;
             align-items: center;
             color: #fff;
             overflow: hidden;
+            position: relative;
         }
-
         .container {
             text-align: center;
-            /* Полупрозрачная карточка */
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.2);
             backdrop-filter: blur(10px);
-            padding: 2.5rem;
-            border-radius: 20px;
+            padding: 2rem;
+            border-radius: 15px;
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-            max-width: 480px;
+            max-width: 400px;
             width: 90%;
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
         }
-
-        h1 {
-            color: #fff;
-            margin-bottom: 0.5rem;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-        }
-
-        p {
-            color: #ffe4e1;
-            margin-bottom: 1.5rem;
-            font-size: 1.1rem;
-        }
-
+        h1 { color: #fff; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        p { color: #ffe4e1; margin-bottom: 20px; font-size: 1.1rem; }
         input[type="text"] {
             width: 100%;
-            padding: 14px 16px;
+            padding: 12px;
             border: none;
-            border-radius: 10px;
+            border-radius: 8px;
             font-size: 16px;
             box-sizing: border-box;
             outline: none;
-            margin-bottom: 15px;
             background: rgba(255, 255, 255, 0.9);
             color: #333;
+            margin-bottom: 15px;
         }
-
         button {
             width: 100%;
-            padding: 14px;
-            background: #ff4b2b;
-            color: white;
+            padding: 12px;
+            background: #fff;
+            color: #833ab4;
             border: none;
-            border-radius: 10px;
+            border-radius: 8px;
             font-size: 16px;
             font-weight: bold;
             cursor: pointer;
             transition: transform 0.2s, background 0.2s;
         }
-
-        button:hover {
-            background: #ff3300;
-            transform: scale(1.02);
-        }
-
-        /* Анимация падающего снега (простая CSS-версия) */
+        button:hover { background: #833ab4; color: #fff; transform: scale(1.02); }
         .snowflake {
             position: absolute;
             top: -10px;
             color: #fff;
-            font-size: 1em;
+            font-size: 1.2em;
             animation: fall linear infinite;
             opacity: 0.8;
-            text-shadow: 0 0 5px rgba(255,255,255,0.8);
             pointer-events: none;
         }
-
         @keyframes fall {
-            to {
-                transform: translateY(110vh);
-            }
+            to { transform: translateY(110vh); }
         }
     </style>
 </head>
 <body>
-    <!-- Генерируем немного снежинок через JS -->
-    <script>
-        function createSnowflakes() {
-            const snowCount = 20;
-            for (let i = 0; i < snowCount; i++) {
-                const snowflake = document.createElement('div');
-                snowflake.classList.add('snowflake');
-                snowflake.innerHTML = '❄';
-                snowflake.style.left = Math.random() * 100 + 'vw';
-                snowflake.style.animationDuration = Math.random() * 3 + 2 + 's';
-                snowflake.style.animationDelay = Math.random() * 5 + 's';
-                document.body.appendChild(snowflake);
-            }
-        }
-        createSnowflakes();
-    </script>
-
     <div class="container">
         <h1>MarkBrowser</h1>
-        <p>Новогодний поиск для праздничного настроения 🎄</p>
-        <input type="text" placeholder="Что будем искать сегодня?">
-        <button>Найти</button>
+        <p>Новогодний поиск 🎄</p>
+        <input type="text" id="query" placeholder="Что будем искать?"
+            onkeydown="if (event.key === 'Enter') doSearch()">
+        <button onclick="doSearch()">Найти</button>
     </div>
+
+    <script>
+        function doSearch() {
+            var q = document.getElementById('query').value.trim();
+            if (q) {
+                window.location.href = 'https://yandex.ru/search/?text=' + encodeURIComponent(q);
+            }
+        }
+    </script>
 </body>
 </html>
+
 
 
